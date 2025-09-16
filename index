@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhoomika Patel - Licensed Real Estate Agent | Exclusive Properties Australia</title>
+    <meta name="description" content="Bhoomika Patel - Trusted real estate agent specializing in houses, townhouses, apartments, and exclusive off-plan projects across Australia. Expert property guidance with transparency and results.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E4BC;
+            --gold-dark: #B8941F;
+            --black: #000000;
+            --grey-dark: #2D2D2D;
+            --grey-medium: #6B7280;
+            --grey-light: #F3F4F6;
+            --white: #FFFFFF;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--white);
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, var(--black) 0%, var(--grey-dark) 50%, var(--black) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-gradient::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, var(--gold) 50%, transparent 70%);
+            opacity: 0.1;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+        
+        @keyframes shimmer {
+            0%, 100% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
+        }
+        
+        /* Animation Classes */
+        .wipe-in-left {
+            opacity: 0;
+            transform: translateX(-100%);
+            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .wipe-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .wipe-in-right {
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .wipe-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .zoom-in {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .zoom-in.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .stagger-children > * {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .stagger-children.visible > * {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .stagger-children.visible > *:nth-child(1) { transition-delay: 0.1s; }
+        .stagger-children.visible > *:nth-child(2) { transition-delay: 0.2s; }
+        .stagger-children.visible > *:nth-child(3) { transition-delay: 0.3s; }
+        .stagger-children.visible > *:nth-child(4) { transition-delay: 0.4s; }
+        .stagger-children.visible > *:nth-child(5) { transition-delay: 0.5s; }
+        .stagger-children.visible > *:nth-child(6) { transition-delay: 0.6s; }
+        
+        /* Typewriter Effect */
+        .typewriter {
+            overflow: hidden;
+            border-right: 3px solid var(--gold);
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: var(--gold); }
+        }
+        
+        /* Card Animations */
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-hover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .card-hover:hover::before {
+            left: 100%;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(212, 175, 55, 0.3);
+        }
+        
+        /* Navigation */
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background-color: var(--gold);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--gold);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+            left: 0;
+        }
+        
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--black);
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+        }
+        
+        .btn-secondary {
+            background: var(--white);
+            color: var(--black);
+            border: 2px solid var(--gold);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--gold);
+            color: var(--black);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+        }
+        
+        /* Gold Accents */
+        .gold-accent {
+            color: var(--gold);
+        }
+        
+        .gold-bg {
+            background-color: var(--gold);
+        }
+        
+        .gold-border {
+            border-color: var(--gold);
+        }
+        
+        /* Section Backgrounds */
+        .bg-black-section {
+            background: linear-gradient(135deg, var(--black) 0%, var(--grey-dark) 100%);
+        }
+        
+        .bg-grey-section {
+            background: linear-gradient(135deg, var(--grey-light) 0%, var(--white) 100%);
+        }
+        
+        /* Floating Animation */
+        .float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        /* Pulse Animation */
+        .pulse-gold {
+            animation: pulse-gold 2s infinite;
+        }
+        
+        @keyframes pulse-gold {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+        }
+        
+        /* Text Reveal Animation */
+        .text-reveal {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .text-reveal::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gold);
+            transform: translateX(-100%);
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .text-reveal.visible::before {
+            transform: translateX(100%);
+        }
+        
+        /* Scroll Progress Bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            z-index: 9999;
+            transition: width 0.1s ease;
+        }
+        
+        /* Carousel Styles */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .carousel-slide.active {
+            opacity: 1;
+        }
+        
+        .carousel-content {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(212, 175, 55, 0.9);
+            color: var(--black);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+        }
+        
+        .carousel-nav:hover {
+            background: var(--gold);
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+        
+        .carousel-nav.prev {
+            left: 30px;
+        }
+        
+        .carousel-nav.next {
+            right: 30px;
+        }
+        
+        .carousel-dots {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 10;
+        }
+        
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            border: 2px solid var(--gold);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .dot.active,
+        .dot:hover {
+            background: var(--gold);
+            transform: scale(1.2);
+        }
+        
+        /* Slide Animations */
+        .slide-fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUp 1s ease-out forwards;
+        }
+        
+        .carousel-slide.active .slide-fade-up:nth-child(1) {
+            animation-delay: 0.3s;
+        }
+        
+        .carousel-slide.active .slide-fade-up:nth-child(2) {
+            animation-delay: 0.6s;
+        }
+        
+        .carousel-slide.active .slide-fade-up:nth-child(3) {
+            animation-delay: 0.9s;
+        }
+        
+        .carousel-slide.active .slide-fade-up:nth-child(4) {
+            animation-delay: 1.2s;
+        }
+        
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Enhanced Typewriter for Carousel */
+        .carousel-slide.active .typewriter {
+            animation: typing 3.5s steps(40, end) 0.8s both, blink-caret 0.75s step-end infinite 0.8s;
+        }
+        
+        /* Responsive Carousel */
+        @media (max-width: 768px) {
+            .carousel-nav {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .carousel-nav.prev {
+                left: 15px;
+            }
+            
+            .carousel-nav.next {
+                right: 15px;
+            }
+            
+            .carousel-dots {
+                bottom: 20px;
+            }
+            
+            .dot {
+                width: 10px;
+                height: 10px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress"></div>
+    
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50 border-b-2 border-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold font-display gold-accent">Bhoomika Patel</h1>
+                        <p class="text-xs text-gray-600">Licensed Real Estate Agent</p>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="nav-link text-gray-900 font-medium">Home</a>
+                        <a href="#about" class="nav-link text-gray-700">About</a>
+                        <a href="#projects" class="nav-link text-gray-700">Current Projects</a>
+                        <a href="#upcoming" class="nav-link text-gray-700">Upcoming</a>
+                        <a href="#packages" class="nav-link text-gray-700">House & Land</a>
+                        <a href="#why-choose" class="nav-link text-gray-700">Why Choose Me</a>
+                        <a href="#contact" class="nav-link text-gray-700">Contact</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-gold">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#home" class="block px-3 py-2 text-gray-900 font-medium">Home</a>
+                <a href="#about" class="block px-3 py-2 text-gray-700">About</a>
+                <a href="#projects" class="block px-3 py-2 text-gray-700">Current Projects</a>
+                <a href="#upcoming" class="block px-3 py-2 text-gray-700">Upcoming</a>
+                <a href="#packages" class="block px-3 py-2 text-gray-700">House & Land</a>
+                <a href="#why-choose" class="block px-3 py-2 text-gray-700">Why Choose Me</a>
+                <a href="#contact" class="block px-3 py-2 text-gray-700">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Carousel Section -->
+    <section id="home" class="relative pt-16 overflow-hidden">
+        <div class="carousel-container relative h-screen">
+            <!-- Slide 1 -->
+            <div class="carousel-slide active" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(45,45,45,0.6)), url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1973&q=80');">
+                <div class="carousel-content">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
+                        <div class="text-center w-full">
+                            <h1 class="text-4xl md:text-6xl font-bold font-display text-white mb-6 slide-fade-up">
+                                Your Dream Home Awaits
+                            </h1>
+                            <div class="typewriter text-xl md:text-2xl gold-accent mb-8 max-w-3xl mx-auto font-medium">
+                                Helping families find their perfect sanctuary
+                            </div>
+                            <p class="text-lg md:text-xl text-gray-200 mb-8 max-w-3xl mx-auto slide-fade-up">
+                                From first-time buyers to growing families, I specialize in matching you with properties that become cherished homes for generations.
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center slide-fade-up">
+                                <button onclick="scrollToSection('projects')" class="btn-primary px-8 py-4 rounded-lg font-semibold text-lg shadow-lg pulse-gold">
+                                    Explore Family Homes
+                                </button>
+                                <button onclick="scrollToSection('contact')" class="btn-secondary px-8 py-4 rounded-lg font-semibold text-lg shadow-lg">
+                                    Start Your Journey
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="carousel-slide" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(45,45,45,0.6)), url('https://images.unsplash.com/photo-1570129477492-45c003edd2be?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+                <div class="carousel-content">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
+                        <div class="text-center w-full">
+                            <h1 class="text-4xl md:text-6xl font-bold font-display text-white mb-6 slide-fade-up">
+                                Exclusive Off-Plan Projects
+                            </h1>
+                            <div class="typewriter text-xl md:text-2xl gold-accent mb-8 max-w-3xl mx-auto font-medium">
+                                Get first access to premium developments
+                            </div>
+                            <p class="text-lg md:text-xl text-gray-200 mb-8 max-w-3xl mx-auto slide-fade-up">
+                                Secure your future home before construction begins. Enjoy better pricing, choice of lots, and customization options.
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center slide-fade-up">
+                                <button onclick="scrollToSection('upcoming')" class="btn-primary px-8 py-4 rounded-lg font-semibold text-lg shadow-lg pulse-gold">
+                                    View Upcoming Projects
+                                </button>
+                                <button onclick="scrollToSection('contact')" class="btn-secondary px-8 py-4 rounded-lg font-semibold text-lg shadow-lg">
+                                    Get Early Access
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="carousel-slide" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(45,45,45,0.6)), url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+                <div class="carousel-content">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
+                        <div class="text-center w-full">
+                            <h1 class="text-4xl md:text-6xl font-bold font-display text-white mb-6 slide-fade-up">
+                                House & Land Packages
+                            </h1>
+                            <div class="typewriter text-xl md:text-2xl gold-accent mb-8 max-w-3xl mx-auto font-medium">
+                                Complete solutions for modern living
+                            </div>
+                            <p class="text-lg md:text-xl text-gray-200 mb-8 max-w-3xl mx-auto slide-fade-up">
+                                Everything you need in one package - premium land, custom home design, and quality inclusions. Save time and money.
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center slide-fade-up">
+                                <button onclick="scrollToSection('packages')" class="btn-primary px-8 py-4 rounded-lg font-semibold text-lg shadow-lg pulse-gold">
+                                    Browse Packages
+                                </button>
+                                <button onclick="scrollToSection('contact')" class="btn-secondary px-8 py-4 rounded-lg font-semibold text-lg shadow-lg">
+                                    Learn More
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Arrows -->
+            <button class="carousel-nav prev" onclick="changeSlide(-1)">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+            </button>
+            <button class="carousel-nav next" onclick="changeSlide(1)">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+            </button>
+
+            <!-- Dots Indicator -->
+            <div class="carousel-dots">
+                <button class="dot active" onclick="currentSlide(1)"></button>
+                <button class="dot" onclick="currentSlide(2)"></button>
+                <button class="dot" onclick="currentSlide(3)"></button>
+            </div>
+        </div>
+
+        <!-- Property Types Section -->
+        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black via-black/80 to-transparent py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-white stagger-children">
+                    <div class="text-center float">
+                        <div class="text-4xl font-bold mb-2">🏠</div>
+                        <p class="text-gold-light font-medium">Houses</p>
+                    </div>
+                    <div class="text-center float" style="animation-delay: 1s;">
+                        <div class="text-4xl font-bold mb-2">🏘️</div>
+                        <p class="text-gold-light font-medium">Townhouses</p>
+                    </div>
+                    <div class="text-center float" style="animation-delay: 2s;">
+                        <div class="text-4xl font-bold mb-2">🏢</div>
+                        <p class="text-gold-light font-medium">Apartments</p>
+                    </div>
+                    <div class="text-center float" style="animation-delay: 3s;">
+                        <div class="text-4xl font-bold mb-2">📋</div>
+                        <p class="text-gold-light font-medium">House & Land</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-grey-section wipe-in-left">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="wipe-in-left">
+                    <h2 class="text-4xl font-bold font-display text-gray-900 mb-6 text-reveal">About Bhoomika Patel</h2>
+                    <p class="text-lg text-gray-700 mb-6 fade-in-up">
+                        With years of experience in the Australian property market, I've built my reputation on understanding exactly what my clients need – whether it's the perfect location, specific amenities, ideal timing, or strong investment potential.
+                    </p>
+                    <p class="text-lg text-gray-700 mb-6 fade-in-up">
+                        What drew me to real estate was the opportunity to help people make one of life's most important decisions with confidence. I believe in complete transparency, honest guidance, and going above and beyond to protect my clients from common pitfalls.
+                    </p>
+                    <p class="text-lg text-gray-700 mb-8 fade-in-up">
+                        My approach is simple: I work for you, not just the vendor. Every recommendation I make is based on your best interests, backed by thorough market research and genuine care for your success.
+                    </p>
+                    <div class="flex items-center space-x-6 stagger-children">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold gold-accent">Licensed</div>
+                            <p class="text-sm text-gray-600">Real Estate Agent</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold gold-accent">100+</div>
+                            <p class="text-sm text-gray-600">Happy Clients</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold gold-accent">5★</div>
+                            <p class="text-sm text-gray-600">Client Rating</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-8 text-center shadow-xl border border-gold wipe-in-right">
+                    <div class="w-32 h-32 gold-bg rounded-full mx-auto mb-6 flex items-center justify-center zoom-in">
+                        <span class="text-4xl text-black font-bold font-display">BP</span>
+                    </div>
+                    <h3 class="text-xl font-semibold font-display text-gray-900 mb-4">My Values</h3>
+                    <ul class="space-y-3 text-gray-700 stagger-children">
+                        <li class="flex items-center justify-center">
+                            <span class="gold-accent mr-2 text-lg">✓</span>
+                            Complete Transparency
+                        </li>
+                        <li class="flex items-center justify-center">
+                            <span class="gold-accent mr-2 text-lg">✓</span>
+                            Client-First Approach
+                        </li>
+                        <li class="flex items-center justify-center">
+                            <span class="gold-accent mr-2 text-lg">✓</span>
+                            Expert Market Knowledge
+                        </li>
+                        <li class="flex items-center justify-center">
+                            <span class="gold-accent mr-2 text-lg">✓</span>
+                            Results-Driven Service
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Current Projects Section -->
+    <section id="projects" class="py-20 bg-black-section zoom-in">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-4xl font-bold font-display text-white mb-4 text-reveal">Current Exclusive Projects</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Handpicked developments offering exceptional value, prime locations, and investment potential
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 stagger-children">
+                <!-- Project 1 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover border border-gold">
+                    <div class="h-48 bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center">
+                        <div class="text-center text-black">
+                            <div class="text-4xl mb-2">🏢</div>
+                            <p class="font-semibold font-display">Luxury Apartments</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold font-display text-gray-900 mb-2">Skyline Residences</h3>
+                        <p class="text-gray-600 mb-3">📍 Melbourne CBD</p>
+                        <p class="text-gray-700 mb-4">Premium 1, 2 & 3 bedroom apartments with city views, rooftop gardens, and world-class amenities.</p>
+                        <div class="mb-4">
+                            <span class="text-sm font-semibold gold-accent">Key Features:</span>
+                            <ul class="text-sm text-gray-600 mt-1">
+                                <li>• Floor-to-ceiling windows</li>
+                                <li>• Concierge services</li>
+                                <li>• Gym & pool facilities</li>
+                            </ul>
+                        </div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-lg font-bold text-gray-900">From $650,000</span>
+                            <span class="text-sm bg-green-100 text-green-800 px-2 py-1 rounded">Available Now</span>
+                        </div>
+                        <button onclick="openEnquiryForm('Skyline Residences')" class="w-full btn-primary py-2 rounded-lg">
+                            Enquire Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover border border-gold">
+                    <div class="h-48 bg-gradient-to-br from-grey-dark to-black flex items-center justify-center">
+                        <div class="text-center text-gold">
+                            <div class="text-4xl mb-2">🏘️</div>
+                            <p class="font-semibold font-display">Modern Townhouses</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold font-display text-gray-900 mb-2">Garden Grove Estate</h3>
+                        <p class="text-gray-600 mb-3">📍 Parramatta, Sydney</p>
+                        <p class="text-gray-700 mb-4">Contemporary 3 & 4 bedroom townhouses with private courtyards, close to schools and transport.</p>
+                        <div class="mb-4">
+                            <span class="text-sm font-semibold gold-accent">Key Features:</span>
+                            <ul class="text-sm text-gray-600 mt-1">
+                                <li>• Private garage & courtyard</li>
+                                <li>• Modern kitchen & bathrooms</li>
+                                <li>• Walk to train station</li>
+                            </ul>
+                        </div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-lg font-bold text-gray-900">From $850,000</span>
+                            <span class="text-sm bg-orange-100 text-orange-800 px-2 py-1 rounded">Limited Stock</span>
+                        </div>
+                        <button onclick="openEnquiryForm('Garden Grove Estate')" class="w-full btn-primary py-2 rounded-lg">
+                            Enquire Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover border border-gold">
+                    <div class="h-48 bg-gradient-to-br from-gold-light to-gold flex items-center justify-center">
+                        <div class="text-center text-black">
+                            <div class="text-4xl mb-2">🏠</div>
+                            <p class="font-semibold font-display">Executive Homes</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold font-display text-gray-900 mb-2">Prestige Heights</h3>
+                        <p class="text-gray-600 mb-3">📍 Gold Coast, QLD</p>
+                        <p class="text-gray-700 mb-4">Luxury 4 & 5 bedroom homes with ocean glimpses, premium finishes, and resort-style amenities.</p>
+                        <div class="mb-4">
+                            <span class="text-sm font-semibold gold-accent">Key Features:</span>
+                            <ul class="text-sm text-gray-600 mt-1">
+                                <li>• Ocean glimpses</li>
+                                <li>• Premium stone benchtops</li>
+                                <li>• Resort-style pool & spa</li>
+                            </ul>
+                        </div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-lg font-bold text-gray-900">From $1.2M</span>
+                            <span class="text-sm bg-blue-100 text-blue-800 px-2 py-1 rounded">Pre-Launch</span>
+                        </div>
+                        <button onclick="openEnquiryForm('Prestige Heights')" class="w-full btn-primary py-2 rounded-lg">
+                            Register Interest
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upcoming Projects Section -->
+    <section id="upcoming" class="py-20 bg-grey-section wipe-in-right">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-4xl font-bold font-display text-gray-900 mb-4 text-reveal">Upcoming Exclusive Projects</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Be the first to know about our upcoming developments. Register your interest for early access and exclusive pricing.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Upcoming Project 1 -->
+                <div class="bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl p-8 border-2 border-dashed border-gray-300">
+                    <div class="text-center mb-6">
+                        <div class="text-6xl mb-4">🏗️</div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Waterfront Towers</h3>
+                        <p class="text-gray-600">Brisbane Riverside</p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex justify-between">
+                            <span class="text-gray-700">Expected Launch:</span>
+                            <span class="font-semibold text-blue-600">Q2 2024</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-700">Property Type:</span>
+                            <span class="font-semibold">Luxury Apartments</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-700">Expected Price:</span>
+                            <span class="font-semibold">From $580,000</span>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <h4 class="font-semibold text-gray-900 mb-2">Projected Features:</h4>
+                        <ul class="text-sm text-gray-700 space-y-1">
+                            <li>• Direct river access</li>
+                            <li>• Infinity pool overlooking water</li>
+                            <li>• Premium European appliances</li>
+                            <li>• Concierge & valet services</li>
+                        </ul>
+                    </div>
+                    <button onclick="openWaitlistForm('Waterfront Towers')" class="w-full mt-6 bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors font-semibold">
+                        Join Waitlist
+                    </button>
+                </div>
+
+                <!-- Upcoming Project 2 -->
+                <div class="bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl p-8 border-2 border-dashed border-gray-300">
+                    <div class="text-center mb-6">
+                        <div class="text-6xl mb-4">🌳</div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Eco Village</h3>
+                        <p class="text-gray-600">Adelaide Hills</p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex justify-between">
+                            <span class="text-gray-700">Expected Launch:</span>
+                            <span class="font-semibold text-blue-600">Q3 2024</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-700">Property Type:</span>
+                            <span class="font-semibold">Sustainable Homes</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-700">Expected Price:</span>
+                            <span class="font-semibold">From $720,000</span>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <h4 class="font-semibold text-gray-900 mb-2">Projected Features:</h4>
+                        <ul class="text-sm text-gray-700 space-y-1">
+                            <li>• Solar panels & battery storage</li>
+                            <li>• Rainwater harvesting</li>
+                            <li>• Native landscaping</li>
+                            <li>• Community gardens & trails</li>
+                        </ul>
+                    </div>
+                    <button onclick="openWaitlistForm('Eco Village')" class="w-full mt-6 bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors font-semibold">
+                        Join Waitlist
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- House & Land Packages Section -->
+    <section id="packages" class="py-20 bg-gray-50 section-fade">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">House & Land Packages</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Complete solutions combining premium land with custom-designed homes. Enjoy cost savings, design flexibility, and streamlined processes.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-xl p-8 mb-12">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6 text-center">What You Get</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">🏞️</span>
+                        </div>
+                        <h4 class="font-semibold text-gray-900 mb-2">Premium Land</h4>
+                        <p class="text-sm text-gray-600">Carefully selected blocks in desirable locations</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">🏠</span>
+                        </div>
+                        <h4 class="font-semibold text-gray-900 mb-2">Custom Home</h4>
+                        <p class="text-sm text-gray-600">Choose from multiple designs or customize your own</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">💰</span>
+                        </div>
+                        <h4 class="font-semibold text-gray-900 mb-2">Cost Savings</h4>
+                        <p class="text-sm text-gray-600">Bundled pricing often saves $20,000-$50,000</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">📋</span>
+                        </div>
+                        <h4 class="font-semibold text-gray-900 mb-2">Full Inclusions</h4>
+                        <p class="text-sm text-gray-600">Landscaping, driveways, and quality fixtures included</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Package 1 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center">
+                        <div class="text-center text-white">
+                            <div class="text-4xl mb-2">🏡</div>
+                            <p class="font-semibold">Family Starter</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">The Harmony Package</h3>
+                        <p class="text-gray-600 mb-3">📍 Marsden Park, NSW</p>
+                        <div class="space-y-2 mb-4">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">Land Size:</span>
+                                <span class="font-semibold">375m²</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">Home Size:</span>
+                                <span class="font-semibold">4 bed, 2 bath</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">Living Areas:</span>
+                                <span class="font-semibold">2 living zones</span>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <span class="text-sm font-semibold text-blue-600">Inclusions:</span>
+                            <ul class="text-sm text-gray-600 mt-1">
+                                <li>• Stone benchtops</li>
+                                <li>• Ducted air conditioning</li>
+                                <li>• Landscaped front yard</li>
+                                <li>• Concrete driveway</li>
+                            </ul>
+                        </div>
+                        <div class="text-center mb-4">
+                            <span class="text-2xl font-bold text-gray-900">$685,000</span>
+                            <p class="text-sm text-gray-600">Complete package</p>
+                        </div>
+                        <button onclick="openEnquiryForm('The Harmony Package')" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                            Get Details
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Package 2 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center">
+                        <div class="text-center text-white">
+                            <div class="text-4xl mb-2">🏘️</div>
+                            <p class="font-semibold">Executive Style</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">The Prestige Package</h3>
+                        <p class="text-gray-600 mb-3">📍 Oran Park, NSW</p>
+                        <div class="space-y-2 mb-4">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">Land Size:</span>
+                                <span class="font-semibold">450m²</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">Home Size:</span>
+                                <span class="font-semibold">5 bed, 3 bath</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">Living Areas:</span>
+                                <span class="font-semibold">3 living zones</span>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <span class="text-sm font-semibold text-blue-600">Premium Inclusions:</span>
+                            <ul class="text-sm text-gray-600 mt-1">
+                                <li>• 40mm stone benchtops</li>
+                                <li>• Premium appliance package</li>
+                                <li>• Full landscaping</li>
+                                <li>• Double garage</li>
+                            </ul>
+                        </div>
+                        <div class="text-center mb-4">
+                            <span class="text-2xl font-bold text-gray-900">$825,000</span>
+                            <p class="text-sm text-gray-600">Complete package</p>
+                        </div>
+                        <button onclick="openEnquiryForm('The Prestige Package')" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                            Get Details
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Package 3 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-rose-400 to-rose-600 flex items-center justify-center">
+                        <div class="text-center text-white">
+                            <div class="text-4xl mb-2">✨</div>
+                            <p class="font-semibold">Luxury Living</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">The Elite Package</h3>
+                        <p class="text-gray-600 mb-3">📍 Kellyville, NSW</p>
+                        <div class="space-y-2 mb-4">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">Land Size:</span>
+                                <span class="font-semibold">520m²</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">Home Size:</span>
+                                <span class="font-semibold">5 bed, 4 bath</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">Living Areas:</span>
+                                <span class="font-semibold">4 living zones</span>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <span class="text-sm font-semibold text-blue-600">Luxury Inclusions:</span>
+                            <ul class="text-sm text-gray-600 mt-1">
+                                <li>• Designer kitchen & bathrooms</li>
+                                <li>• Smart home automation</li>
+                                <li>• Pool-ready backyard</li>
+                                <li>• Premium flooring throughout</li>
+                            </ul>
+                        </div>
+                        <div class="text-center mb-4">
+                            <span class="text-2xl font-bold text-gray-900">$1.15M</span>
+                            <p class="text-sm text-gray-600">Complete package</p>
+                        </div>
+                        <button onclick="openEnquiryForm('The Elite Package')" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                            Get Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Me Section -->
+    <section id="why-choose" class="py-20 bg-white section-fade">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Why Choose Bhoomika Patel</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    I don't just sell properties – I match you with your perfect home and guide you through every step of the journey.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">My Unique Approach</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                <span class="text-xl">🎯</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-2">Property Matchmaking</h4>
+                                <p class="text-gray-700">I don't just show you what's available – I find properties that match your specific lifestyle, budget, and investment goals.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                <span class="text-xl">🔍</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-2">Expert Developer Vetting</h4>
+                                <p class="text-gray-700">Every project I recommend has been thoroughly researched for developer reputation, build quality, and long-term value.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                <span class="text-xl">🤝</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-2">Complete Journey Support</h4>
+                                <p class="text-gray-700">From initial consultation to settlement and beyond, I'm with you every step of the way, protecting your interests.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                <span class="text-xl">💡</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-2">Client-First Philosophy</h4>
+                                <p class="text-gray-700">I work for you, not the vendor. Every recommendation is based on your best interests, not commission potential.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 rounded-2xl p-8">
+                    <h3 class="text-xl font-bold text-gray-900 mb-6 text-center">Client Success Stories</h3>
+                    <div class="space-y-6">
+                        <div class="bg-white p-6 rounded-lg shadow-sm">
+                            <div class="flex items-center mb-3">
+                                <div class="text-yellow-400 text-lg">⭐⭐⭐⭐⭐</div>
+                            </div>
+                            <p class="text-gray-700 mb-3">"Bhoomika found us the perfect family home in exactly the location we wanted. Her knowledge of upcoming developments saved us months of searching."</p>
+                            <p class="text-sm font-semibold text-gray-900">- Sarah & Michael Chen</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-sm">
+                            <div class="flex items-center mb-3">
+                                <div class="text-yellow-400 text-lg">⭐⭐⭐⭐⭐</div>
+                            </div>
+                            <p class="text-gray-700 mb-3">"As first-time buyers, we were overwhelmed. Bhoomika guided us through everything and helped us avoid several potential pitfalls."</p>
+                            <p class="text-sm font-semibold text-gray-900">- James Rodriguez</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-sm">
+                            <div class="flex items-center mb-3">
+                                <div class="text-yellow-400 text-lg">⭐⭐⭐⭐⭐</div>
+                            </div>
+                            <p class="text-gray-700 mb-3">"The investment property Bhoomika recommended has already increased in value by 15%. Her market knowledge is exceptional."</p>
+                            <p class="text-sm font-semibold text-gray-900">- Lisa Thompson</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-blue-50 rounded-2xl p-8 text-center">
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Ready to Find Your Perfect Property?</h3>
+                <p class="text-lg text-gray-700 mb-6">Let's discuss your needs and explore the exclusive opportunities available to you.</p>
+                <button onclick="scrollToSection('contact')" class="btn-primary text-white px-8 py-4 rounded-lg font-semibold text-lg shadow-lg">
+                    Start Your Property Journey
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-50 section-fade">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Get In Touch</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Ready to explore exclusive property opportunities? Let's discuss your needs and find your perfect match.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="bg-white rounded-2xl shadow-xl p-8">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Send Me a Message</h3>
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="firstName" class="block text-sm font-medium text-gray-700 mb-2">First Name *</label>
+                                <input type="text" id="firstName" name="firstName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label for="lastName" class="block text-sm font-medium text-gray-700 mb-2">Last Name *</label>
+                                <input type="text" id="lastName" name="lastName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label for="interest" class="block text-sm font-medium text-gray-700 mb-2">I'm Interested In</label>
+                            <select id="interest" name="interest" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option value="">Select an option</option>
+                                <option value="current-projects">Current Projects</option>
+                                <option value="upcoming-projects">Upcoming Projects</option>
+                                <option value="house-land-packages">House & Land Packages</option>
+                                <option value="investment-properties">Investment Properties</option>
+                                <option value="first-home-buyer">First Home Buyer Guidance</option>
+                                <option value="general-inquiry">General Inquiry</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                            <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Tell me about your property needs, budget range, preferred locations, or any questions you have..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full btn-primary text-white py-4 rounded-lg font-semibold text-lg shadow-lg">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="space-y-8">
+                    <div class="bg-white rounded-2xl shadow-xl p-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Contact Information</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                    <span class="text-xl">📞</span>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-gray-900">Phone</p>
+                                    <a href="tel:0430879900" class="text-blue-600 hover:text-blue-700">0430 879 900</a>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                    <span class="text-xl">✉️</span>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-gray-900">Email</p>
+                                    <a href="mailto:bhumi_@live.com" class="text-blue-600 hover:text-blue-700">bhumi_@live.com</a>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                    <span class="text-xl">🏢</span>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-gray-900">License</p>
+                                    <p class="text-gray-600">Licensed Real Estate Agent</p>
+                                    <p class="text-gray-600">Australia Wide</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-xl p-8">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">Service Areas</h3>
+                        <div class="grid grid-cols-2 gap-4 text-sm text-gray-700">
+                            <div>• Sydney Metro</div>
+                            <div>• Melbourne Metro</div>
+                            <div>• Brisbane Metro</div>
+                            <div>• Gold Coast</div>
+                            <div>• Adelaide</div>
+                            <div>• Perth Metro</div>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-4">And other major Australian cities</p>
+                    </div>
+
+                    <div class="bg-blue-600 rounded-2xl shadow-xl p-8 text-white text-center">
+                        <h3 class="text-xl font-bold mb-4">Newsletter Signup</h3>
+                        <p class="mb-6">Get exclusive access to new projects and market insights</p>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input type="email" placeholder="Your email address" class="flex-1 px-4 py-3 rounded-lg text-gray-900">
+                            <button class="bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                                Subscribe
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Bhoomika Patel</h3>
+                    <p class="text-gray-300 mb-4">Licensed Real Estate Agent specializing in exclusive properties and off-plan developments across Australia.</p>
+                    <div class="flex space-x-4">
+                        <a href="tel:0430879900" class="text-gray-300 hover:text-white">📞 0430 879 900</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#projects" class="hover:text-white">Current Projects</a></li>
+                        <li><a href="#upcoming" class="hover:text-white">Upcoming Projects</a></li>
+                        <li><a href="#packages" class="hover:text-white">House & Land Packages</a></li>
+                        <li><a href="#contact" class="hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Property Types</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li>Houses</li>
+                        <li>Townhouses</li>
+                        <li>Apartments</li>
+                        <li>Off-Plan Developments</li>
+                        <li>Investment Properties</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Bhoomika Patel Real Estate. All rights reserved. Licensed Real Estate Agent.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Enquiry Modal -->
+    <div id="enquiry-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-8">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-900">Project Enquiry</h3>
+                <button onclick="closeModal('enquiry-modal')" class="text-gray-400 hover:text-gray-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <p id="enquiry-project-name" class="text-blue-600 font-semibold mb-6"></p>
+            <form id="enquiry-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Name *</label>
+                    <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+                    <input type="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Phone *</label>
+                    <input type="tel" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                    <textarea rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Any specific questions about this project?"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors font-semibold">
+                    Send Enquiry
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Waitlist Modal -->
+    <div id="waitlist-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-8">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-900">Join Waitlist</h3>
+                <button onclick="closeModal('waitlist-modal')" class="text-gray-400 hover:text-gray-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <p id="waitlist-project-name" class="text-blue-600 font-semibold mb-6"></p>
+            <form id="waitlist-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Name *</label>
+                    <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+                    <input type="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Phone *</label>
+                    <input type="tel" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors font-semibold">
+                    Join Waitlist
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling for navigation links
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            const navHeight = 64; // Height of fixed navigation
+            const elementPosition = element.offsetTop - navHeight;
+            
+            window.scrollTo({
+                top: elementPosition,
+                behavior: 'smooth'
+            });
+        }
+
+        // Add click handlers to all navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const sectionId = this.getAttribute('href').substring(1);
+                scrollToSection(sectionId);
+                
+                // Close mobile menu if open
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Modal functions
+        function openEnquiryForm(projectName) {
+            document.getElementById('enquiry-project-name').textContent = `Enquiry for: ${projectName}`;
+            document.getElementById('enquiry-modal').classList.remove('hidden');
+        }
+
+        function openWaitlistForm(projectName) {
+            document.getElementById('waitlist-project-name').textContent = `Join waitlist for: ${projectName}`;
+            document.getElementById('waitlist-modal').classList.remove('hidden');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        // Close modals when clicking outside
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('bg-black')) {
+                e.target.classList.add('hidden');
+            }
+        });
+
+        // Form submissions
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! I\'ll get back to you within 24 hours.');
+            this.reset();
+        });
+
+        document.getElementById('enquiry-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your enquiry! I\'ll send you detailed information about this project shortly.');
+            closeModal('enquiry-modal');
+            this.reset();
+        });
+
+        document.getElementById('waitlist-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('You\'ve been added to the waitlist! I\'ll notify you as soon as this project launches.');
+            closeModal('waitlist-modal');
+            this.reset();
+        });
+
+        // Enhanced scroll animations
+        function isElementInViewport(el) {
+            const rect = el.getBoundingClientRect();
+            return (
+                rect.top < (window.innerHeight || document.documentElement.clientHeight) * 0.8 &&
+                rect.bottom > 0
+            );
+        }
+
+        function handleScrollAnimations() {
+            // Handle all animation classes
+            const animationClasses = [
+                '.fade-in-up', '.wipe-in-left', '.wipe-in-right', 
+                '.zoom-in', '.stagger-children', '.text-reveal'
+            ];
+            
+            animationClasses.forEach(className => {
+                const elements = document.querySelectorAll(className);
+                elements.forEach(el => {
+                    if (isElementInViewport(el)) {
+                        el.classList.add('visible');
+                    }
+                });
+            });
+            
+            // Update scroll progress bar
+            const scrollProgress = document.querySelector('.scroll-progress');
+            const scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+            scrollProgress.style.width = scrollPercent + '%';
+        }
+
+        // Typewriter effect
+        function startTypewriter() {
+            const typewriterElement = document.querySelector('.typewriter');
+            if (typewriterElement && isElementInViewport(typewriterElement)) {
+                typewriterElement.style.animation = 'typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite';
+            }
+        }
+
+        // Initialize animations on load
+        function initializeAnimations() {
+            // Start hero animations immediately
+            const heroElements = document.querySelectorAll('#home .fade-in-up, #home .stagger-children');
+            heroElements.forEach(el => el.classList.add('visible'));
+            
+            // Start typewriter after a delay
+            setTimeout(startTypewriter, 1000);
+            
+            // Handle scroll animations
+            handleScrollAnimations();
+        }
+
+        // Event listeners
+        window.addEventListener('scroll', handleScrollAnimations);
+        window.addEventListener('load', initializeAnimations);
+        document.addEventListener('DOMContentLoaded', initializeAnimations);
+
+        // Newsletter signup
+        document.querySelector('footer button').addEventListener('click', function() {
+            const email = this.previousElementSibling.value;
+            if (email) {
+                alert('Thank you for subscribing! You\'ll receive updates about new projects and market insights.');
+                this.previousElementSibling.value = '';
+            }
+        });
+
+        // Carousel Functionality
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.dot');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            // Remove active class from all slides and dots
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            // Add active class to current slide and dot
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+            
+            // Reset and trigger animations for the active slide
+            const activeSlide = slides[index];
+            const animatedElements = activeSlide.querySelectorAll('.slide-fade-up, .typewriter');
+            animatedElements.forEach(el => {
+                el.style.animation = 'none';
+                el.offsetHeight; // Trigger reflow
+                if (el.classList.contains('typewriter')) {
+                    el.style.animation = 'typing 3.5s steps(40, end) 0.8s both, blink-caret 0.75s step-end infinite 0.8s';
+                } else {
+                    el.style.animation = '';
+                }
+            });
+        }
+
+        function changeSlide(direction) {
+            currentSlideIndex += direction;
+            
+            if (currentSlideIndex >= totalSlides) {
+                currentSlideIndex = 0;
+            } else if (currentSlideIndex < 0) {
+                currentSlideIndex = totalSlides - 1;
+            }
+            
+            showSlide(currentSlideIndex);
+        }
+
+        function currentSlide(index) {
+            currentSlideIndex = index - 1;
+            showSlide(currentSlideIndex);
+        }
+
+        // Auto-advance carousel
+        function autoAdvanceCarousel() {
+            changeSlide(1);
+        }
+
+        // Start auto-advance
+        let carouselInterval = setInterval(autoAdvanceCarousel, 6000);
+
+        // Pause auto-advance on hover
+        const carouselContainer = document.querySelector('.carousel-container');
+        carouselContainer.addEventListener('mouseenter', () => {
+            clearInterval(carouselInterval);
+        });
+
+        carouselContainer.addEventListener('mouseleave', () => {
+            carouselInterval = setInterval(autoAdvanceCarousel, 6000);
+        });
+
+        // Initialize carousel
+        function initializeCarousel() {
+            showSlide(0);
+        }
+
+        // Add to existing initialization
+        window.addEventListener('load', () => {
+            initializeAnimations();
+            initializeCarousel();
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (e.key === 'ArrowRight') {
+                changeSlide(1);
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97fe8ec564dad713',t:'MTc1ODAwNjc2OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
